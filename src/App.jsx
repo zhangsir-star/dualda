@@ -16,10 +16,12 @@ import ShippingPolicyPage from './pages/ShippingPolicyPage'
 import WarrantyPage from './pages/WarrantyPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import ScrollToHash from './components/ScrollToHash'
+import AutoTranslate from './components/AutoTranslate'
 
 function App() {
   return (
     <Router>
+      <AutoTranslate />
       <ScrollToHash />
       <Routes>
         <Route path="/" element={<HomePage />} />
