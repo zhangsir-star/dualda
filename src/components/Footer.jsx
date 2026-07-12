@@ -20,7 +20,7 @@ export default function Footer() {
           </div>
         </div>
       )}
-      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10">
         {/* Newsletter */}
         <div id="join-community" className="col-span-2 md:col-span-2 scroll-mt-24">
           <h3 className="font-serif text-xl md:text-2xl mb-4">{t('footer.communityTitle')}</h3>
@@ -49,10 +49,21 @@ export default function Footer() {
         <div>
           <h4 className="text-sm tracking-wider uppercase mb-4 text-gold-400">{t('footer.catalog')}</h4>
           <ul className="space-y-2 text-sm text-cream/70">
-            <li><a href="/necklaces" className="hover:text-cream transition-colors">{t('nav.necklaces')}</a></li>
-            <li><a href="/rings" className="hover:text-cream transition-colors">{t('nav.rings')}</a></li>
-            <li><a href="/earrings" className="hover:text-cream transition-colors">{t('nav.earrings')}</a></li>
-            <li><a href="/bracelets" className="hover:text-cream transition-colors">{t('nav.bracelets')}</a></li>
+            <li><a href="/product?category=necklaces#jewelry-collection" className="hover:text-cream transition-colors">{t('nav.necklaces')}</a></li>
+            <li><a href="/product?category=rings#jewelry-collection" className="hover:text-cream transition-colors">{t('nav.rings')}</a></li>
+            <li><a href="/product?category=earrings#jewelry-collection" className="hover:text-cream transition-colors">{t('nav.earrings')}</a></li>
+            <li><a href="/product?category=bracelets#jewelry-collection" className="hover:text-cream transition-colors">{t('nav.bracelets')}</a></li>
+            <li><a href="/color-diamonds" className="hover:text-cream transition-colors">Color Lab-Grown Diamonds</a></li>
+          </ul>
+        </div>
+
+        {/* Custom */}
+        <div>
+          <h4 className="text-sm tracking-wider uppercase mb-4 text-gold-400">CUSTOM</h4>
+          <ul className="space-y-2 text-sm text-cream/70">
+            <li><a href="/returns-exchanges" className="hover:text-cream transition-colors">Returns &amp; Exchanges</a></li>
+            <li><a href="mailto:hello@aldajewelry.com" className="hover:text-cream transition-colors">Contact Us</a></li>
+            <li><a href="/custom" className="hover:text-cream transition-colors">The Custom Process</a></li>
           </ul>
         </div>
 
@@ -61,7 +72,9 @@ export default function Footer() {
           <h4 className="text-sm tracking-wider uppercase mb-4 text-gold-400">{t('footer.company')}</h4>
           <ul className="space-y-2 text-sm text-cream/70">
             <li><a href="/about" className="hover:text-cream transition-colors">{t('footer.ourStory')}</a></li>
-            <li><a href="/about#visit-us" className="hover:text-cream transition-colors">{t('about.visitTitle')}</a></li>
+            <li><a href="/privacy-policy" className="hover:text-cream transition-colors">Privacy Policy</a></li>
+            <li><a href="/shipping-policy" className="hover:text-cream transition-colors">Shipping Policy</a></li>
+            <li><a href="/warranty" className="hover:text-cream transition-colors">Warranty</a></li>
           </ul>
         </div>
       </div>

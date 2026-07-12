@@ -1,4 +1,4 @@
-import { ChevronDown, Globe2, Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { getCurrentLanguage, languageOptions, setLanguage as setAppLanguage, t } from '../i18n'
 
@@ -7,20 +7,20 @@ export default function Header() {
   const [language, setLanguage] = useState(getCurrentLanguage())
   const [languageOpen, setLanguageOpen] = useState(false)
   const mobileMenuRef = useRef(null)
+  const headerRef = useRef(null)
   const isHomePage = window.location.pathname === '/'
 
   useEffect(() => {
-    if (!menuOpen) return
-
     const closeMenuFromOutside = (event) => {
-      if (!mobileMenuRef.current?.contains(event.target)) {
+      if (!headerRef.current?.contains(event.target)) {
         setMenuOpen(false)
+        setLanguageOpen(false)
       }
     }
 
     document.addEventListener('mousedown', closeMenuFromOutside)
     return () => document.removeEventListener('mousedown', closeMenuFromOutside)
-  }, [menuOpen])
+  }, [])
 
   const selectLanguage = (nextLanguageCode) => {
     setLanguage(nextLanguageCode)
@@ -28,15 +28,30 @@ export default function Header() {
     setAppLanguage(nextLanguageCode)
   }
 
-  const languageSelector = (buttonClassName, iconSize = 14, chevronSize = 12) => (
+  const selectedLanguage = languageOptions.find(option => option.code === language)
+
+  const flag = (option, sizeClassName = 'h-5 w-5') => (
+    <span
+      aria-hidden="true"
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-brown-100 ${sizeClassName}`}
+    >
+      <span className="text-[18px] leading-none scale-[1.35]">{option.flag}</span>
+    </span>
+  )
+
+  const languageSelector = (buttonClassName, flagSizeClassName = 'h-5 w-5', chevronSize = 12) => (
     <div className="relative">
       <button
         type="button"
-        onClick={() => setLanguageOpen(!languageOpen)}
-        className={`flex items-center gap-1.5 rounded-md border border-brown-200 bg-cream shadow-sm hover:text-brown-600 transition-colors ${buttonClassName}`}
+        onClick={() => {
+          setLanguageOpen(!languageOpen)
+        }}
+        className={`flex items-center gap-2 bg-transparent hover:text-brown-600 transition-colors ${buttonClassName}`}
+        aria-expanded={languageOpen}
+        aria-label="Select language"
       >
-        <Globe2 size={iconSize} />
-        <span>{languageOptions.find(option => option.code === language)?.label}</span>
+        {flag(selectedLanguage, flagSizeClassName)}
+        <span>{selectedLanguage?.label}</span>
         <ChevronDown size={chevronSize} />
       </button>
       {languageOpen && (
@@ -46,11 +61,12 @@ export default function Header() {
               key={option.code}
               type="button"
               onClick={() => selectLanguage(option.code)}
-              className={`block w-full px-4 py-2 text-left text-sm hover:bg-cream-dark ${
+              className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-cream-dark ${
                 language === option.code ? 'text-[#BABD8A]' : 'text-brown-900'
               }`}
             >
-              {option.label}
+              {flag(option)}
+              <span>{option.label}</span>
             </button>
           ))}
         </div>
@@ -61,32 +77,32 @@ export default function Header() {
   return (
     <>
       {/* Navigation */}
-      <header className="sticky top-0 z-50 bg-cream border-b border-brown-200">
+      <header ref={headerRef} className="sticky top-0 z-50 bg-cream border-b border-brown-200">
         {/* Desktop */}
         <div className="hidden md:block">
-          <div className="flex items-center justify-between px-12 py-4">
+          <div className="flex items-center justify-between px-12 py-5">
             {/* Left: Navigation */}
-            <nav className="flex items-center gap-8 text-sm tracking-wider">
-              <a href="/necklaces" className="hover:underline">{t('nav.necklaces')}</a>
-              <a href="/rings" className="hover:underline">{t('nav.rings')}</a>
-              <a href="/earrings" className="hover:underline">{t('nav.earrings')}</a>
-              <a href="/bracelets" className="hover:underline">{t('nav.bracelets')}</a>
+            <nav className="flex items-center gap-8 text-base tracking-wider">
+              <a href="/#featured-diamonds" className="hover:underline">{t('nav.diamonds')}</a>
+              <a href="/custom" className="hover:underline">{t('nav.jewelry')}</a>
+              <a href="/product" className="hover:underline">{t('nav.jewelryCatalog')}</a>
             </nav>
 
-            <a href="/" className="absolute left-1/2 -translate-x-1/2 text-2xl font-serif tracking-wider text-brown-900">
+            <a href="/" className="absolute left-1/2 -translate-x-1/2 text-3xl font-serif font-bold tracking-wider text-brown-900">
               {t('site.brand')}
             </a>
 
             <div className="flex items-center gap-6">
-              {languageSelector('px-2 py-1 text-xs tracking-wider')}
-              <a href="/about" className="text-sm tracking-wider hover:underline">{t('nav.about')}</a>
+              <a href="/partnership" className="text-base tracking-wider hover:underline">{t('nav.partnership')}</a>
+              <a href="/about" className="text-base tracking-wider hover:underline">{t('nav.aboutUs')}</a>
+              {languageSelector('py-1 text-sm tracking-wider')}
             </div>
           </div>
         </div>
 
         {/* Mobile */}
         <div ref={mobileMenuRef} className="md:hidden">
-          <div className="relative flex items-center justify-between px-6 py-4">
+          <div className="relative flex items-center justify-between px-6 py-5">
             <button 
               className="md:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
@@ -94,12 +110,12 @@ export default function Header() {
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
 
-            <a href="/" className="absolute left-1/2 -translate-x-1/2 text-xl font-serif tracking-wider text-brown-900">
+            <a href="/" className="absolute left-1/2 -translate-x-1/2 text-2xl font-serif font-bold tracking-wider text-brown-900">
               {t('site.brand')}
             </a>
 
             {isHomePage ? (
-              languageSelector('px-1.5 py-1 text-[10px] tracking-wide', 12, 10)
+              languageSelector('py-1 text-[10px] tracking-wide', 'h-4 w-4', 10)
             ) : (
               <a
                 href="/about"
@@ -113,10 +129,11 @@ export default function Header() {
           {/* Mobile Menu */}
           {menuOpen && (
             <nav className="bg-cream border-t border-brown-200 px-6 py-4 space-y-3">
-              <a href="/necklaces" className="block py-2 text-sm tracking-wider">{t('nav.necklaces')}</a>
-              <a href="/rings" className="block py-2 text-sm tracking-wider">{t('nav.rings')}</a>
-              <a href="/earrings" className="block py-2 text-sm tracking-wider">{t('nav.earrings')}</a>
-              <a href="/bracelets" className="block py-2 text-sm tracking-wider">{t('nav.bracelets')}</a>
+              <a href="/#featured-diamonds" className="block py-2 text-base tracking-wider">{t('nav.diamonds')}</a>
+              <a href="/custom" className="block py-2 text-base tracking-wider">{t('nav.jewelry')}</a>
+              <a href="/product" className="block py-2 text-base tracking-wider">{t('nav.jewelryCatalog')}</a>
+              <a href="/partnership" className="block py-2 text-base tracking-wider">{t('nav.partnership')}</a>
+              <a href="/about" className="block py-2 text-base tracking-wider">{t('nav.aboutUs')}</a>
             </nav>
           )}
         </div>

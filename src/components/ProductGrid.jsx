@@ -15,6 +15,11 @@ export default function ProductGrid({ title = t('home.styledOnModel'), products 
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
+      <div className="mt-12 md:mt-16 flex justify-center">
+        <a href="/custom" className="btn-primary">
+          {t('home.personalizedDesign')}
+        </a>
+      </div>
     </section>
   )
 }

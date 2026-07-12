@@ -7,10 +7,20 @@ import NecklacesPage from './pages/NecklacesPage'
 import AboutPage from './pages/AboutPage'
 import ProductPage from './pages/ProductPage'
 import LabGrownDiamondsPage from './pages/LabGrownDiamondsPage'
+import ColorDiamondsPage from './pages/ColorDiamondsPage'
+import CertifiedLabDiamondsPage from './pages/CertifiedLabDiamondsPage'
+import CustomPage from './pages/CustomPage'
+import PartnershipPage from './pages/PartnershipPage'
+import ReturnsExchangesPage from './pages/ReturnsExchangesPage'
+import ShippingPolicyPage from './pages/ShippingPolicyPage'
+import WarrantyPage from './pages/WarrantyPage'
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
+import ScrollToHash from './components/ScrollToHash'
 
 function App() {
   return (
     <Router>
+      <ScrollToHash />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/rings" element={<RingsPage />} />
@@ -20,6 +30,14 @@ function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/product" element={<ProductPage />} />
         <Route path="/lab-grown-diamonds" element={<LabGrownDiamondsPage />} />
+        <Route path="/color-diamonds" element={<ColorDiamondsPage />} />
+        <Route path="/certified-lab-diamonds" element={<CertifiedLabDiamondsPage />} />
+        <Route path="/custom" element={<CustomPage />} />
+        <Route path="/partnership" element={<PartnershipPage />} />
+        <Route path="/returns-exchanges" element={<ReturnsExchangesPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
+        <Route path="/warranty" element={<WarrantyPage />} />
       </Routes>
     </Router>
   )

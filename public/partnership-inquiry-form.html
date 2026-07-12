@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Colored Lab-Grown Diamond B2B Inquiry</title>
+<style>
+  :root{
+    --text:#2f2f2f;
+    --muted:#7c838a;
+    --line:#d9d9d9;
+    --line-focus:#9dbdb8;
+    --accent:#2b2119;
+    --accent-dark:#6b563f;
+    --bg:#ffffff;
+    --soft:#f7f9f8;
+    --error:#b65353;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.45;
+  }
+
+  .page{
+    width:min(980px,calc(100% - 48px));
+    margin:0 auto;
+    padding:30px 0 48px;
+  }
+
+  .intro{
+    margin:0 0 46px;
+    font-size:clamp(18px,1.55vw,25px);
+    font-weight:300;
+    letter-spacing:.01em;
+  }
+
+  h1{
+    margin:0 0 10px;
+    font-size:clamp(28px,2vw,38px);
+    font-weight:400;
+  }
+
+  .section-label{
+    margin:0 0 14px;
+    font-size:21px;
+    font-weight:400;
+  }
+
+  .form-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:64px;
+    align-items:start;
+  }
+
+  .column{
+    min-width:0;
+  }
+
+  .field{
+    margin-bottom:18px;
+  }
+
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+
+  label{
+    display:block;
+    margin-bottom:8px;
+    font-size:17px;
+    font-weight:400;
+  }
+
+  .required::after{
+    content:" *";
+  }
+
+  input,
+  select,
+  textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:0;
+    background:#fff;
+    color:var(--text);
+    font:inherit;
+    outline:none;
+    transition:border-color .18s ease,box-shadow .18s ease;
+  }
+
+  input,
+  select{
+    height:42px;
+    padding:0 13px;
+  }
+
+  textarea{
+    min-height:110px;
+    padding:11px 13px;
+    resize:vertical;
+  }
+
+  input::placeholder,
+  textarea::placeholder{
+    color:#9aa1a7;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus{
+    border-color:var(--line-focus);
+    box-shadow:0 0 0 2px rgba(83,183,173,.12);
+  }
+
+  .hint{
+    margin-top:6px;
+    color:var(--muted);
+    font-size:12px;
+  }
+
+  .checks{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px 18px;
+    padding:13px 14px;
+    border:1px solid var(--line);
+  }
+
+  .check{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+  }
+
+  .check input{
+    width:16px;
+    height:16px;
+    margin:0;
+    accent-color:var(--accent);
+  }
+
+  .submit-row{
+    margin-top:28px;
+  }
+
+  button{
+    min-width:118px;
+    height:42px;
+    padding:0 24px;
+    border:0;
+    background:var(--accent);
+    color:#fff;
+    font:inherit;
+    cursor:pointer;
+    transition:background .18s ease,transform .18s ease;
+  }
+
+  button:hover{background:var(--accent-dark)}
+  button:active{transform:translateY(1px)}
+
+  .status{
+    display:none;
+    margin-top:14px;
+    padding:12px 14px;
+    background:var(--soft);
+    border-left:3px solid var(--accent);
+    font-size:14px;
+  }
+
+  .status.show{display:block}
+
+  @media (max-width:960px){
+    .form-grid{grid-template-columns:1fr;gap:30px}
+    .intro{margin-bottom:32px}
+  }
+
+  @media (max-width:620px){
+    .page{width:min(100% - 24px,1480px);padding-top:20px}
+    .field-row{grid-template-columns:1fr;gap:0}
+    .checks{grid-template-columns:1fr}
+    button{width:100%}
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+
+    <form id="diamondInquiryForm">
+      <div class="form-grid">
+
+        <section class="column" aria-labelledby="buyerDetailsTitle">
+
+          <h2 class="section-label" id="buyerDetailsTitle">
+            Business information
+          </h2>
+
+          <div class="field">
+            <label for="name" class="required">Contact name</label>
+            <input id="name" name="name" type="text" placeholder="Full name" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="company" class="required">Company name</label>
+            <input id="company" name="company" type="text" placeholder="Company name" autocomplete="organization" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email" class="required">Business email</label>
+              <input id="email" name="email" type="email" placeholder="name@company.com" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="phone" class="required">WhatsApp / telephone</label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 000 000 0000" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="country" class="required">Country / region</label>
+            <input id="country" name="country" type="text" placeholder="Country or region" autocomplete="country-name" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="monthlyVolume">Estimated monthly volume</label>
+              <input id="monthlyVolume" name="monthly_volume" type="text" placeholder="Enter estimated monthly volume" />
+            </div>
+
+            <div class="field">
+              <label for="purchaseFrequency">Purchase frequency</label>
+              <select id="purchaseFrequency" name="purchase_frequency">
+                <option value="One-time order">One-time order</option>
+                <option value="Monthly" selected>Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Project-based">Project-based</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="website">Company website / social profile</label>
+            <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" />
+          </div>
+
+          <div class="field">
+            <label for="message">Additional requirements</label>
+            <textarea id="message" name="message" placeholder="Please include preferred hue, dimensions, ratio, cut quality, treatment disclosure, packaging, branding or other sourcing requirements."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="check" style="align-items:flex-start">
+              <input type="checkbox" name="consent" required />
+              <span>
+                I confirm that this inquiry is for business or wholesale purchasing purposes.
+              </span>
+            </label>
+          </div>
+
+        </section>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit">Submit Inquiry</button>
+
+        <div
+          class="status"
+          id="formStatus"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </div>
+
+    </form>
+  </main>
+
+<script>
+  const form = document.getElementById('diamondInquiryForm');
+  const statusBox = document.getElementById('formStatus');
+
+  form.addEventListener('submit', function(event){
+    event.preventDefault();
+
+    const data = new FormData(form);
+
+    const summary = {
+      company: data.get('company'),
+      contact: data.get('name')
+    };
+
+    statusBox.style.borderLeftColor = '#53b7ad';
+
+    statusBox.textContent = 'Sent.';
+
+    statusBox.classList.add('show');
+  });
+</script>
+
+</body>
+</html>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import ContactCta from '../components/ContactCta'
+import AboutInquiryForm from '../components/AboutInquiryForm'
 import { t } from '../i18n'
 
 const ethosImages = [
@@ -12,7 +12,7 @@ const ethosImages = [
 ]
 
 const productionImages = [
-  'https://imgluodiye.kaytkrelated.ccwu.cc/dulimulu/52030.webp',
+  'https://img.aldajewelry.com/dulimulu/712fac.webp',
   'https://imgluodiye.kaytkrelated.ccwu.cc/dulimulu/51403.webp',
   'https://imgluodiye.kaytkrelated.ccwu.cc/dulimulu/51401.webp',
 ]
@@ -84,20 +84,27 @@ export default function AboutPage() {
     <div className="min-h-screen bg-cream">
       <Header />
       {/* Hero */}
-      <section className="bg-gradient-to-b from-cream-dark to-cream pt-24 pb-16 md:pt-32 md:pb-24 px-6 md:px-12 lg:px-24">
-        <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-[0.95fr_1.05fr] md:items-center md:gap-14">
-          <div>
+      <section className="overflow-hidden bg-[#EEE3D4]">
+        <div className="mx-auto grid min-h-[620px] max-w-[1500px] md:grid-cols-[0.95fr_1.05fr]">
+          <div className="flex items-center bg-[#EEE3D4] px-6 py-16 md:px-12 md:py-24 lg:px-20 xl:px-28">
+            <div className="max-w-2xl">
+            <h1 className="heading-serif mb-7 text-5xl leading-[1.05] text-brown-900 md:text-6xl">
+              Building a full-chain jewelry ecosystem
+            </h1>
             <p className="text-lg md:text-xl text-brown-600 font-light leading-relaxed">
               {t('about.heroText')}
             </p>
+            </div>
           </div>
-          <div className="overflow-hidden rounded-sm bg-brown-100">
+          <div className="relative min-h-[420px] bg-brown-100 md:min-h-full">
             <img
               src="https://img.aldajewelry.com/dulimulu/61404.webp"
               alt="Lab-grown diamond jewelry production"
-              className="aspect-[4/3] w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
               fetchPriority="high"
             />
+            <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-32 bg-gradient-to-r from-[#EEE3D4] to-transparent md:block" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#EEE3D4] to-transparent md:hidden" />
           </div>
         </div>
       </section>
@@ -191,7 +198,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ContactCta />
+      <AboutInquiryForm />
 
       <Footer />
     </div>

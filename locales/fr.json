@@ -4,6 +4,10 @@
     "brand": "ALDA"
   },
   "nav": {
+    "diamonds": "Diamants",
+    "jewelry": "Bijoux",
+    "partnership": "Partenariat",
+    "aboutUs": "À propos",
     "necklaces": "Colliers",
     "rings": "Bagues",
     "earrings": "Boucles d’oreilles",
@@ -78,7 +82,7 @@
     "company": "Entreprise",
     "ourStory": "Notre histoire",
     "copyright": "© 2026 Alda Jewelry. Tous droits réservés.",
-    "popupSuccess": "Votre inscription a bien été prise en compte",
+    "popupSuccess": "Sent.",
     "popupInvalid": "Veuillez saisir à nouveau votre e-mail"
   },
   "about": {

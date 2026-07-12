@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Colored Lab-Grown Diamond B2B Inquiry</title>
+<style>
+  :root{
+    --text:#2f2f2f;
+    --muted:#7c838a;
+    --line:#d9d9d9;
+    --line-focus:#9dbdb8;
+    --accent:#53b7ad;
+    --accent-dark:#409d94;
+    --bg:#ffffff;
+    --soft:#f7f9f8;
+    --error:#b65353;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.45;
+  }
+
+  .page{
+    width:min(1480px,calc(100% - 48px));
+    margin:0 auto;
+    padding:30px 0 48px;
+  }
+
+  .intro{
+    margin:0 0 46px;
+    font-size:clamp(18px,1.55vw,25px);
+    font-weight:300;
+    letter-spacing:.01em;
+  }
+
+  h1{
+    margin:0 0 10px;
+    font-size:clamp(28px,2vw,38px);
+    font-weight:400;
+  }
+
+  .section-label{
+    margin:0 0 14px;
+    font-size:21px;
+    font-weight:400;
+  }
+
+  .form-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:64px;
+    align-items:start;
+  }
+
+  .column{
+    min-width:0;
+  }
+
+  .field{
+    margin-bottom:18px;
+  }
+
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+
+  label{
+    display:block;
+    margin-bottom:8px;
+    font-size:17px;
+    font-weight:400;
+  }
+
+  .required::after{
+    content:" *";
+  }
+
+  input,
+  select,
+  textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:0;
+    background:#fff;
+    color:var(--text);
+    font:inherit;
+    outline:none;
+    transition:border-color .18s ease,box-shadow .18s ease;
+  }
+
+  input,
+  select{
+    height:42px;
+    padding:0 13px;
+  }
+
+  textarea{
+    min-height:110px;
+    padding:11px 13px;
+    resize:vertical;
+  }
+
+  input::placeholder,
+  textarea::placeholder{
+    color:#9aa1a7;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus{
+    border-color:var(--line-focus);
+    box-shadow:0 0 0 2px rgba(83,183,173,.12);
+  }
+
+  .hint{
+    margin-top:6px;
+    color:var(--muted);
+    font-size:12px;
+  }
+
+  .checks{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px 18px;
+    padding:13px 14px;
+    border:1px solid var(--line);
+  }
+
+  .check{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+  }
+
+  .check input{
+    width:16px;
+    height:16px;
+    margin:0;
+    accent-color:var(--accent);
+  }
+
+  .submit-row{
+    margin-top:28px;
+  }
+
+  button{
+    min-width:118px;
+    height:42px;
+    padding:0 24px;
+    border:0;
+    background:#2e241a;
+    color:#fff;
+    font:inherit;
+    cursor:pointer;
+    transition:background .18s ease,transform .18s ease;
+  }
+
+  button:hover{background:#4a3b2c}
+  button:active{transform:translateY(1px)}
+
+  .status{
+    display:none;
+    margin-top:14px;
+    padding:12px 14px;
+    background:var(--soft);
+    border-left:3px solid var(--accent);
+    font-size:14px;
+  }
+
+  .status.show{display:block}
+
+  @media (max-width:960px){
+    .form-grid{grid-template-columns:1fr;gap:30px}
+    .intro{margin-bottom:32px}
+  }
+
+  @media (max-width:620px){
+    .page{width:min(100% - 24px,1480px);padding-top:20px}
+    .field-row{grid-template-columns:1fr;gap:0}
+    .checks{grid-template-columns:1fr}
+    button{width:100%}
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+
+    <form id="diamondInquiryForm">
+      <div class="form-grid">
+
+        <section class="column">
+
+          <div class="field">
+            <label for="shape" class="required">Shape</label>
+            <select id="shape" name="shape" required>
+              <option value="Round">Round</option>
+              <option value="Oval" selected>Oval</option>
+              <option value="Cushion">Cushion</option>
+              <option value="Radiant">Radiant</option>
+              <option value="Emerald">Emerald</option>
+              <option value="Pear">Pear</option>
+              <option value="Marquise">Marquise</option>
+              <option value="Princess">Princess</option>
+              <option value="Heart">Heart</option>
+              <option value="Asscher">Asscher</option>
+              <option value="Other">Other / Custom cut</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="caratMin" class="required">Carat per stone — minimum</label>
+              <input id="caratMin" name="carat_min" type="number" min="0.10" step="0.01" value="1.00" required />
+            </div>
+
+            <div class="field">
+              <label for="caratMax" class="required">Carat per stone — maximum</label>
+              <input id="caratMax" name="carat_max" type="number" min="0.10" step="0.01" value="3.00" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="color" class="required">Color</label>
+            <select id="color" name="color" required>
+              <option value="Pink" selected>Pink</option>
+              <option value="Blue">Blue</option>
+              <option value="Yellow">Yellow</option>
+              <option value="Green">Green</option>
+              <option value="Orange">Orange</option>
+              <option value="Purple">Purple</option>
+              <option value="Red">Red</option>
+              <option value="Brown / Champagne">Brown / Champagne</option>
+              <option value="Gray">Gray</option>
+              <option value="Black">Black</option>
+              <option value="Bi-color">Bi-color / Mixed color</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="clarityMin">Minimum clarity</label>
+              <select id="clarityMin" name="clarity_min">
+                <option value="IF">IF</option>
+                <option value="VVS1">VVS1</option>
+                <option value="VVS2">VVS2</option>
+                <option value="VS1" selected>VS1</option>
+                <option value="VS2">VS2</option>
+                <option value="SI1">SI1</option>
+                <option value="SI2">SI2</option>
+                <option value="Eye-clean">Eye-clean</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="quantity" class="required">Quantity</label>
+              <input id="quantity" name="quantity" type="number" min="1" step="1" placeholder="Enter quantity" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Certification preference</label>
+
+            <div class="checks">
+              <label class="check">
+                <input type="checkbox" name="certification" value="IGI" checked />
+                IGI
+              </label>
+
+              <label class="check">
+                <input type="checkbox" name="certification" value="GIA" />
+                GIA
+              </label>
+
+              <label class="check">
+                <input type="checkbox" name="certification" value="GCAL" />
+                GCAL
+              </label>
+
+              <label class="check">
+                <input type="checkbox" name="certification" value="No certificate" />
+                No certificate required
+              </label>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="budget">Target price per stone</label>
+              <input id="budget" name="target_price" type="text" placeholder="Enter target price per stone" />
+            </div>
+
+            <div class="field">
+              <label for="deadline">Required delivery date</label>
+              <input id="deadline" name="delivery_date" type="text" placeholder="Month Day, Year — e.g. August 15, 2026" />
+            </div>
+          </div>
+
+        </section>
+
+        <section class="column" aria-labelledby="buyerDetailsTitle">
+
+          <h2 class="section-label" id="buyerDetailsTitle">
+            Business information
+          </h2>
+
+          <div class="field">
+            <label for="name" class="required">Contact name</label>
+            <input id="name" name="name" type="text" placeholder="Full name" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="company" class="required">Company name</label>
+            <input id="company" name="company" type="text" placeholder="Company name" autocomplete="organization" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email" class="required">Business email</label>
+              <input id="email" name="email" type="email" placeholder="name@company.com" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="phone" class="required">WhatsApp / telephone</label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 000 000 0000" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="country" class="required">Country / region</label>
+            <input id="country" name="country" type="text" placeholder="Country or region" autocomplete="country-name" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="monthlyVolume">Estimated monthly volume</label>
+              <input id="monthlyVolume" name="monthly_volume" type="text" placeholder="Enter estimated monthly volume" />
+            </div>
+
+            <div class="field">
+              <label for="purchaseFrequency">Purchase frequency</label>
+              <select id="purchaseFrequency" name="purchase_frequency">
+                <option value="One-time order">One-time order</option>
+                <option value="Monthly" selected>Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Project-based">Project-based</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="website">Company website / social profile</label>
+            <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" />
+          </div>
+
+          <div class="field">
+            <label for="message">Additional requirements</label>
+            <textarea id="message" name="message" placeholder="Please include preferred hue, dimensions, ratio, cut quality, treatment disclosure, packaging, branding or other sourcing requirements."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="check" style="align-items:flex-start">
+              <input type="checkbox" name="consent" required />
+              <span>
+                I confirm that this inquiry is for business or wholesale purchasing purposes.
+              </span>
+            </label>
+          </div>
+
+        </section>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit">Submit Inquiry</button>
+
+        <div
+          class="status"
+          id="formStatus"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </div>
+
+    </form>
+  </main>
+
+<script>
+  const form = document.getElementById('diamondInquiryForm');
+  const statusBox = document.getElementById('formStatus');
+
+  form.addEventListener('submit', function(event){
+    event.preventDefault();
+
+    const minCarat = Number(
+      document.getElementById('caratMin').value
+    );
+
+    const maxCarat = Number(
+      document.getElementById('caratMax').value
+    );
+
+    if(maxCarat < minCarat){
+      statusBox.textContent =
+        'Maximum carat weight must be greater than or equal to the minimum carat weight.';
+
+      statusBox.style.borderLeftColor = '#b65353';
+      statusBox.classList.add('show');
+      return;
+    }
+
+    const data = new FormData(form);
+
+    const summary = {
+      shape: data.get('shape'),
+      carat: `${data.get('carat_min')}–${data.get('carat_max')} ct`,
+      color: data.get('color'),
+      quantity: data.get('quantity'),
+      company: data.get('company'),
+      contact: data.get('name')
+    };
+
+    statusBox.style.borderLeftColor = '#53b7ad';
+
+    statusBox.textContent = 'Sent.';
+
+    statusBox.classList.add('show');
+  });
+</script>
+
+</body>
+</html>

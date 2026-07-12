@@ -4,6 +4,11 @@
     "brand": "ALDA"
   },
   "nav": {
+    "diamonds": "Diamonds",
+    "jewelry": "Custom",
+    "jewelryCatalog": "Jewelry",
+    "partnership": "Partnership",
+    "aboutUs": "About Us",
     "necklaces": "Necklaces",
     "rings": "Rings",
     "earrings": "Earrings",
@@ -17,12 +22,13 @@
   "hero": {
     "imageAlt": "Lab-grown diamond ring",
     "title": "Primary Source for Lab-Grown Diamonds",
-    "subtitle": "Premium Direct Source",
-    "description": "Full Customization, Any Creation",
-    "cta": "PRODUCT"
+    "subtitle": "GIA & IGI Certified",
+    "description": "Extensive Diamond Selection\nCustom Jewelry",
+    "cta": "Partner With Us"
   },
   "home": {
     "styledOnModel": "Fine Jewelry",
+    "personalizedDesign": "Personalized Design",
     "testimonialsTitle": "Love for Alda",
     "confidence": {
       "title": "Choose Brilliantly",
@@ -39,7 +45,7 @@
       "sourceEyebrow": "Lab-Grown Diamonds",
       "sourceTitle": "Why Lab Grown Diamonds",
       "sourceDescription": "Lab-grown diamonds make exceptional brilliance more accessible, offering the same refined beauty with better value than mined diamonds, so clients can choose larger, higher-quality stones at a more reasonable cost.",
-      "sourceCta": "About Lab Grown Diamonds"
+      "sourceCta": "More Information"
     }
   },
   "collection": {
@@ -105,7 +111,7 @@
     "company": "Company",
     "ourStory": "Our Story",
     "copyright": "© 2026 Alda Jewelry. All rights reserved.",
-    "popupSuccess": "You have been subscribed",
+    "popupSuccess": "Sent.",
     "popupInvalid": "Re-enter your email"
   },
   "about": {

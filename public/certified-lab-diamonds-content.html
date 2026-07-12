@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Diamond Certification</title>
+<style>
+  :root{
+    --ink:#2e241a;
+    --ink-2:#6b563f;
+    --cream:#f5f0e8;
+    --paper:#faf7f2;
+    --sand:#d4c4b0;
+    --gold:#aa8628;
+    --line:#e8ddd3;
+    --muted:#8b7355;
+  }
+
+  *{
+    box-sizing:border-box;
+  }
+
+  html{
+    scroll-behavior:smooth;
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Inter,Arial,sans-serif;
+    line-height:1.6;
+  }
+
+  h1,h2,h3{
+    font-family:Georgia,'Times New Roman',serif;
+    font-weight:500;
+    line-height:1.15;
+    margin:0;
+  }
+
+  a{
+    color:inherit;
+    text-decoration:none;
+  }
+
+  .wrap{
+    width:min(1180px,calc(100% - 40px));
+    margin:auto;
+  }
+
+  .hero{
+    padding:72px 0 56px;
+    background:linear-gradient(
+      135deg,
+      var(--cream),
+      #faf7f0 60%,
+      #ece6da
+    );
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.08fr .92fr;
+    gap:60px;
+    align-items:center;
+  }
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+
+  h1{
+    font-size:clamp(44px,6vw,78px);
+    max-width:760px;
+  }
+
+  .lead{
+    font-size:18px;
+    color:var(--ink-2);
+    max-width:660px;
+    margin:24px 0 30px;
+  }
+
+  .hero-points{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px 24px;
+    margin-top:28px;
+  }
+
+  .point{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+  }
+
+  .tick{
+    width:22px;
+    height:22px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    color:var(--gold);
+    font-size:12px;
+  }
+
+  .certificate-art{
+    position:relative;
+    min-height:440px;
+    display:grid;
+    place-items:center;
+  }
+
+  .gem{
+    position:absolute;
+    width:245px;
+    height:245px;
+    transform:rotate(45deg);
+    border:1px solid rgba(46,36,26,.25);
+    background:linear-gradient(
+      135deg,
+      rgba(255,255,255,.85),
+      rgba(225,232,229,.55)
+    );
+    box-shadow:0 30px 80px rgba(46,36,26,.13);
+    clip-path:polygon(
+      50% 0,
+      100% 33%,
+      80% 100%,
+      20% 100%,
+      0 33%
+    );
+  }
+
+  .gem:before,
+  .gem:after{
+    content:"";
+    position:absolute;
+    inset:18%;
+    border:1px solid rgba(170,138,88,.55);
+    clip-path:inherit;
+  }
+
+  .cert-card{
+    position:absolute;
+    right:0;
+    bottom:10px;
+    width:270px;
+    background:rgba(255,253,248,.96);
+    border:1px solid var(--line);
+    padding:25px;
+    box-shadow:0 20px 50px rgba(46,36,26,.12);
+  }
+
+  .cert-line{
+    height:1px;
+    background:var(--line);
+    margin:14px 0;
+  }
+
+  .mini{
+    font-size:11px;
+    letter-spacing:.14em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  .serial{
+    font-family:monospace;
+    font-size:14px;
+    margin-top:8px;
+  }
+
+  section{
+    padding:90px 0;
+  }
+
+  .section-head{
+    max-width:700px;
+    margin-bottom:42px;
+  }
+
+  h2{
+    font-size:clamp(34px,4vw,54px);
+  }
+
+  .section-head p{
+    color:var(--muted);
+    margin-top:16px;
+  }
+
+  .benefits{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+  }
+
+  .benefit{
+    border:1px solid var(--line);
+    padding:28px;
+    min-height:215px;
+    background:#fff;
+  }
+
+  .icon{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:var(--cream);
+    display:grid;
+    place-items:center;
+    margin-bottom:24px;
+  }
+
+  .icon svg{
+    width:24px;
+    height:24px;
+    stroke:var(--ink);
+    fill:none;
+    stroke-width:1.5;
+  }
+
+  .benefit h3{
+    font-size:22px;
+    margin-bottom:9px;
+  }
+
+  .benefit p{
+    color:var(--muted);
+    font-size:14px;
+    margin:0;
+  }
+
+  .labs{
+    background:var(--ink);
+    color:white;
+  }
+
+  .labs .section-head p{
+    color:#e8ddd3;
+  }
+
+  .table-wrap{
+    overflow:auto;
+    border:1px solid rgba(255,255,255,.18);
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:760px;
+  }
+
+  th,
+  td{
+    padding:20px 22px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,.13);
+    vertical-align:top;
+  }
+
+  th{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    color:#d9c7a8;
+    font-weight:700;
+  }
+
+  td{
+    font-size:14px;
+    color:#faf7f2;
+  }
+
+  .lab-badge{
+    display:inline-grid;
+    place-items:center;
+    width:54px;
+    height:54px;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:50%;
+    font-family:Georgia;
+    font-size:15px;
+    color:white;
+  }
+
+  .status{
+    display:inline-block;
+    border:1px solid rgba(217,199,168,.65);
+    color:#e7d3b0;
+    padding:5px 10px;
+    border-radius:999px;
+    font-size:11px;
+  }
+
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+
+  .step{
+    padding:34px 26px;
+    border-right:1px solid var(--line);
+  }
+
+  .step:last-child{
+    border-right:0;
+  }
+
+  .num{
+    font-family:Georgia;
+    font-size:42px;
+    color:var(--sand);
+    margin-bottom:22px;
+  }
+
+  .step h3{
+    font-size:21px;
+  }
+
+  .step p{
+    font-size:14px;
+    color:var(--muted);
+  }
+
+  .verify-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:var(--cream);
+    border:1px solid var(--line);
+  }
+
+  .verify-copy{
+    padding:50px;
+  }
+
+  .verify-form{
+    padding:50px;
+    background:#fff;
+  }
+
+  label{
+    display:block;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    margin-bottom:9px;
+  }
+
+  select,
+  input{
+    width:100%;
+    height:52px;
+    border:1px solid var(--line);
+    background:white;
+    padding:0 14px;
+    font-size:14px;
+    margin-bottom:16px;
+    color:var(--ink);
+  }
+
+  button{
+    height:52px;
+    width:100%;
+    border:0;
+    background:var(--ink);
+    color:white;
+    font-weight:700;
+    letter-spacing:.06em;
+    cursor:pointer;
+  }
+
+  .note{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:12px;
+  }
+
+  .result{
+    display:none;
+    margin-top:18px;
+    padding:14px;
+    background:#eef3f0;
+    border-left:3px solid var(--ink);
+    font-size:13px;
+  }
+
+  .faq{
+    max-width:880px;
+    margin:auto;
+  }
+
+  details{
+    border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+
+  summary{
+    cursor:pointer;
+    font-family:Georgia;
+    font-size:21px;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+  }
+
+  summary:after{
+    content:"+";
+    font-family:Arial;
+    font-weight:300;
+  }
+
+  details[open] summary:after{
+    content:"–";
+  }
+
+  details p{
+    color:var(--muted);
+    max-width:760px;
+  }
+
+  @media(max-width:900px){
+    .hero-grid,
+    .verify-box{
+      grid-template-columns:1fr;
+    }
+
+    .certificate-art{
+      min-height:380px;
+    }
+
+    .benefits{
+      grid-template-columns:repeat(2,1fr);
+    }
+
+    .steps{
+      grid-template-columns:repeat(2,1fr);
+    }
+
+    .step:nth-child(2){
+      border-right:0;
+    }
+
+    .step:nth-child(-n+2){
+      border-bottom:1px solid var(--line);
+    }
+  }
+
+  @media(max-width:560px){
+    .wrap{
+      width:min(100% - 24px,1180px);
+    }
+
+    .hero{
+      padding-top:50px;
+    }
+
+    .benefits,
+    .steps{
+      grid-template-columns:1fr;
+    }
+
+    .step{
+      border-right:0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .hero-points{
+      grid-template-columns:1fr;
+    }
+
+    .cert-card{
+      width:225px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+
+    <div>
+      <div class="eyebrow">
+        Independent Diamond Grading
+      </div>
+
+      <h1>
+        Confidence in every certified diamond
+      </h1>
+
+      <p class="lead">
+        Our certified diamonds are independently assessed by recognized
+        gemological laboratories, giving you a clear, verifiable record
+        of quality, identity and origin.
+      </p>
+
+      <div class="hero-points">
+
+        <div class="point">
+          <span class="tick">✓</span>
+          Independent grading report
+        </div>
+
+        <div class="point">
+          <span class="tick">✓</span>
+          Verified 4Cs
+        </div>
+
+        <div class="point">
+          <span class="tick">✓</span>
+          Laser inscription matching
+        </div>
+
+        <div class="point">
+          <span class="tick">✓</span>
+          Online report verification
+        </div>
+
+      </div>
+    </div>
+
+    <div
+      class="certificate-art"
+      aria-label="Illustrated diamond and certificate"
+    >
+
+      <div class="gem"></div>
+
+      <div class="cert-card">
+
+        <div class="mini">
+          Diamond Grading Report
+        </div>
+
+        <h3 style="font-size:25px;margin-top:6px">
+          Certified Quality
+        </h3>
+
+        <div class="cert-line"></div>
+
+        <div class="mini">
+          Report Number
+        </div>
+
+        <div class="serial">
+          LG-2026-081724
+        </div>
+
+        <div class="cert-line"></div>
+
+        <div style="
+          display:grid;
+          grid-template-columns:1fr 1fr;
+          gap:14px;
+          font-size:12px;
+        ">
+
+          <div>
+            <span class="mini">Color</span><br>
+            D
+          </div>
+
+          <div>
+            <span class="mini">Clarity</span><br>
+            VVS2
+          </div>
+
+          <div>
+            <span class="mini">Cut</span><br>
+            Excellent
+          </div>
+
+          <div>
+            <span class="mini">Carat</span><br>
+            3.02 ct
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <div class="eyebrow">
+        Why it matters
+      </div>
+
+      <h2>
+        A grading report turns claims into proof
+      </h2>
+
+      <p>
+        Certification gives buyers an objective description of the
+        diamond and a report number that can be checked directly with
+        the issuing laboratory.
+      </p>
+
+    </div>
+
+    <div class="benefits">
+
+      <article class="benefit">
+
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>
+            <path d="M8.5 12l2.2 2.2 4.8-5"/>
+          </svg>
+        </div>
+
+        <h3>Authenticity</h3>
+
+        <p>
+          Confirms the diamond has been examined by an independent
+          gemological laboratory.
+        </p>
+
+      </article>
+
+      <article class="benefit">
+
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7h16l-3 4-5 8-5-8z"/>
+            <path d="M7 7l5 12 5-12M4 7l4-4h8l4 4"/>
+          </svg>
+        </div>
+
+        <h3>Verified 4Cs</h3>
+
+        <p>
+          Records carat weight, color, clarity and cut details using
+          standardized grading criteria.
+        </p>
+
+      </article>
+
+      <article class="benefit">
+
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M8 12h8M12 8v8"/>
+          </svg>
+        </div>
+
+        <h3>Laser Matching</h3>
+
+        <p>
+          The report number can be laser-inscribed on the girdle for
+          direct identity matching.
+        </p>
+
+      </article>
+
+      <article class="benefit">
+
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 5h16v14H4z"/>
+            <path d="M8 9h8M8 13h5"/>
+          </svg>
+        </div>
+
+        <h3>Transparent Record</h3>
+
+        <p>
+          Review dimensions, proportions, polish, symmetry and other
+          key report details before purchase.
+        </p>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="labs" id="labs">
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <div class="eyebrow">
+        Recognized laboratories
+      </div>
+
+      <h2>
+        Independent reports from trusted institutions
+      </h2>
+
+      <p>
+        Availability varies by stone and market. The issuing laboratory
+        is clearly identified before purchase.
+      </p>
+
+    </div>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Laboratory</th>
+            <th>Full name</th>
+            <th>Common use</th>
+            <th>Online verification</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>
+              <span class="lab-badge">GIA</span>
+            </td>
+            <td>
+              Gemological Institute of America
+            </td>
+            <td>
+              Widely recognized global grading standard.
+            </td>
+            <td>
+              Report number lookup
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="lab-badge">IGI</span>
+            </td>
+            <td>
+              International Gemological Institute
+            </td>
+            <td>
+              Commonly used for certified lab-grown diamonds.
+            </td>
+            <td>
+              Report verification portal
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="lab-badge">GCAL</span>
+            </td>
+            <td>
+              Gem Certification &amp; Assurance Lab
+            </td>
+            <td>
+              Detailed grading and assurance-focused reports.
+            </td>
+            <td>
+              Certificate search
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="lab-badge">HRD</span>
+            </td>
+            <td>
+              HRD Antwerp
+            </td>
+            <td>
+              Established European diamond grading laboratory.
+            </td>
+            <td>
+              Report archive lookup
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <div class="eyebrow">
+        Simple verification
+      </div>
+
+      <h2>
+        How to check your diamond report
+      </h2>
+
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+
+        <div class="num">
+          01
+        </div>
+
+        <h3>
+          Locate the number
+        </h3>
+
+        <p>
+          Find the unique report number printed on the certificate.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="num">
+          02
+        </div>
+
+        <h3>
+          Choose the lab
+        </h3>
+
+        <p>
+          Confirm which laboratory issued the grading report.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="num">
+          03
+        </div>
+
+        <h3>
+          Search the record
+        </h3>
+
+        <p>
+          Enter the report number in the laboratory’s official
+          lookup system.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="num">
+          04
+        </div>
+
+        <h3>
+          Match the details
+        </h3>
+
+        <p>
+          Compare the online report, printed certificate and laser
+          inscription.
+        </p>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+
+    <div class="section-head">
+
+      <div class="eyebrow">
+        Frequently asked questions
+      </div>
+
+      <h2>
+        Diamond certification, explained
+      </h2>
+
+    </div>
+
+    <details open>
+
+      <summary>
+        Are lab-grown diamonds independently certified?
+      </summary>
+
+      <p>
+        Yes. Lab-grown diamonds can be graded by independent
+        laboratories using the same core quality factors used for mined
+        diamonds, while clearly identifying the diamond as
+        laboratory-grown.
+      </p>
+
+    </details>
+
+    <details>
+
+      <summary>
+        What information appears on a grading report?
+      </summary>
+
+      <p>
+        A report commonly includes shape, measurements, carat weight,
+        color, clarity, cut-related grades, polish, symmetry,
+        fluorescence and identifying comments.
+      </p>
+
+    </details>
+
+    <details>
+
+      <summary>
+        Does certification guarantee value?
+      </summary>
+
+      <p>
+        No. A grading report describes quality and identity. Market
+        price also depends on design, supply, demand and other
+        commercial factors.
+      </p>
+
+    </details>
+
+    <details>
+
+      <summary>
+        Should the laser inscription match the report?
+      </summary>
+
+      <p>
+        When a report number is inscribed on the girdle, it should match
+        the number on the printed and online report. A jeweler can help
+        you view it under magnification.
+      </p>
+
+    </details>
+
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
