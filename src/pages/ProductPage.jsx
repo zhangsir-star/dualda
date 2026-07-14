@@ -67,15 +67,15 @@ export default function ProductPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-[1.08fr_0.92fr] gap-4 md:gap-6">
+            <div className="grid grid-cols-3 items-stretch gap-3 md:grid-cols-[1.08fr_0.92fr] md:gap-6">
               <img
                 src={rings[0].image}
                 alt="Alda lab-grown diamond ring"
-                className="mt-12 aspect-[4/5] w-full object-cover md:mt-20"
+                className="aspect-square h-full w-full object-cover md:mt-20 md:aspect-[4/5] md:h-auto"
               />
-              <div className="grid gap-4 pt-12 md:gap-6 md:pt-20">
-                <img src={earrings[0].image} alt="Alda diamond earrings" className="aspect-square w-full object-cover" />
-                <img src={necklaces[0].image} alt="Alda diamond necklace" className="aspect-square w-full object-cover" />
+              <div className="contents md:grid md:gap-6 md:pt-20">
+                <img src={earrings[0].image} alt="Alda diamond earrings" className="aspect-square h-full w-full object-cover md:h-auto" />
+                <img src={necklaces[0].image} alt="Alda diamond necklace" className="aspect-square h-full w-full object-cover md:h-auto" />
               </div>
             </div>
           </div>
@@ -88,14 +88,18 @@ export default function ProductPage() {
               <h2 className="heading-serif mt-4 text-4xl text-brown-900 md:text-5xl">Find the piece that feels like yours</h2>
             </div>
 
-            <nav className="mt-10 flex flex-wrap justify-center border-y border-brown-200 md:mt-14">
-              {categories.map(category => (
+            <nav className="sticky top-16 z-40 mt-10 grid grid-cols-2 border-y border-brown-200 bg-white shadow-[0_6px_18px_rgba(58,43,31,0.08)] md:static md:mt-14 md:flex md:flex-wrap md:justify-center md:shadow-none">
+              {categories.map((category, index) => (
                 <button
                   key={category.id}
                   id={`category-${category.id}`}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`px-5 py-4 text-sm uppercase tracking-[0.16em] transition-colors md:px-8 ${
+                  className={`w-full px-2 py-4 text-xs uppercase tracking-[0.16em] transition-colors sm:text-sm md:w-auto md:border-0 md:px-8 ${
+                    index < 2 ? 'border-b border-brown-200' : ''
+                  } ${
+                    index % 2 === 0 ? 'border-r border-brown-200' : ''
+                  } ${
                     activeCategory.id === category.id
                       ? 'bg-brown-900 text-white'
                       : 'text-brown-700 hover:bg-cream-dark hover:text-brown-900'

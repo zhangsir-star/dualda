@@ -46,3 +46,52 @@
     }
   }
 }
+
+.whatsapp-float {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 110;
+  display: flex;
+  align-items: center;
+}
+
+.whatsapp-button {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border-radius: 9999px;
+  color: #ffffff;
+  background: #25d366;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 24%);
+}
+
+.whatsapp-button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #25d366, 0 14px 34px rgb(0 0 0 / 30%);
+}
+
+.whatsapp-icon {
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 640px) {
+  .whatsapp-float {
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+
+  .whatsapp-button {
+    width: 58px;
+    height: 58px;
+  }
+
+  .whatsapp-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+}

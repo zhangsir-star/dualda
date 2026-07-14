@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import AboutInquiryForm from './AboutInquiryForm'
 
 const featuredDiamonds = [
   ['001-Round-1.50-F-VVS2.webp', 'Round 1.50 Ct. F VVS2 Lab-Grown Diamond'],
@@ -28,6 +29,38 @@ const featuredDiamonds = [
 
 export default function FeaturedDiamonds() {
   const [requestOpen, setRequestOpen] = useState(false)
+  const [selectedDiamond, setSelectedDiamond] = useState(null)
+  const modalOpen = requestOpen || Boolean(selectedDiamond)
+
+  useEffect(() => {
+    if (!modalOpen) return undefined
+
+    const closeWithEscape = (event) => {
+      if (event.key === 'Escape') {
+        setRequestOpen(false)
+        setSelectedDiamond(null)
+      }
+    }
+    const previousOverflow = document.body.style.overflow
+
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', closeWithEscape)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', closeWithEscape)
+    }
+  }, [modalOpen])
+
+  useEffect(() => {
+    const closeAfterTestSubmission = () => {
+      setRequestOpen(false)
+      setSelectedDiamond(null)
+    }
+
+    window.addEventListener('alda:test-submission', closeAfterTestSubmission)
+    return () => window.removeEventListener('alda:test-submission', closeAfterTestSubmission)
+  }, [])
 
   return (
     <section id="featured-diamonds" className="scroll-mt-16 border-t border-brown-200 bg-white px-6 py-16 md:px-12 md:py-24 lg:px-24">
@@ -52,12 +85,13 @@ export default function FeaturedDiamonds() {
                   {diamond.name}
                 </h3>
                 <div className="mt-5">
-                  <a
-                    href="/about#inquiry-form"
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDiamond(diamond.name)}
                     className="inline-flex min-w-28 items-center justify-center bg-brown-900 px-5 py-1.5 text-xs font-medium tracking-[0.16em] text-white transition-colors hover:bg-brown-700 md:text-sm"
                   >
                     INQUIRY
-                  </a>
+                  </button>
                 </div>
               </article>
             )
@@ -77,6 +111,33 @@ export default function FeaturedDiamonds() {
         </div>
       </div>
 
+      {selectedDiamond && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/50 p-4 md:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedDiamond} inquiry form`}
+          onClick={() => setSelectedDiamond(null)}
+        >
+          <div
+            className="relative max-h-[58dvh] w-[86%] max-w-[34rem] overflow-hidden bg-white shadow-2xl sm:w-[70%]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedDiamond(null)}
+              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center bg-white text-brown-900 shadow-md transition-colors hover:bg-cream-dark"
+              aria-label="Close diamond inquiry form"
+            >
+              <X size={20} />
+            </button>
+            <div className="max-h-[58dvh] overflow-y-auto overscroll-contain">
+              <AboutInquiryForm diamondName={selectedDiamond} modal />
+            </div>
+          </div>
+        </div>
+      )}
+
       {requestOpen && (
         <div
           className="fixed inset-0 z-[120] flex items-center justify-center bg-black/50 p-4 md:p-8"
@@ -86,13 +147,13 @@ export default function FeaturedDiamonds() {
           onClick={() => setRequestOpen(false)}
         >
           <div
-            className="relative h-[90vh] w-full max-w-6xl overflow-hidden bg-white shadow-2xl"
+            className="relative h-[54dvh] min-h-[380px] w-[86%] max-w-2xl overflow-hidden bg-white shadow-2xl sm:w-[70%] max-md:min-h-0"
             onClick={(event) => event.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setRequestOpen(false)}
-              className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center bg-white text-brown-900 shadow-md transition-colors hover:bg-cream-dark"
+              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center bg-white text-brown-900 shadow-md transition-colors hover:bg-cream-dark"
               aria-label="Close inquiry form"
             >
               <X size={20} />

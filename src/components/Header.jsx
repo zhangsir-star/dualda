@@ -1,6 +1,7 @@
-import { ChevronDown, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { getCurrentLanguage, languageOptions, setLanguage as setAppLanguage, t } from '../i18n'
+import CountryFlag from './CountryFlag'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -18,8 +19,56 @@ export default function Header() {
       }
     }
 
-    document.addEventListener('mousedown', closeMenuFromOutside)
-    return () => document.removeEventListener('mousedown', closeMenuFromOutside)
+    const closeMenuWithEscape = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        setLanguageOpen(false)
+      }
+    }
+
+    const frameCleanups = new Map()
+    const attachFrame = (frame) => {
+      if (frameCleanups.has(frame)) return
+
+      let frameDocument
+      const attachToFrameDocument = () => {
+        frameDocument?.removeEventListener('pointerdown', closeMenuFromOutside)
+
+        try {
+          frameDocument = frame.contentDocument
+          frameDocument?.addEventListener('pointerdown', closeMenuFromOutside)
+        } catch {
+          frameDocument = undefined
+        }
+      }
+
+      frame.addEventListener('load', attachToFrameDocument)
+      attachToFrameDocument()
+      frameCleanups.set(frame, () => {
+        frame.removeEventListener('load', attachToFrameDocument)
+        frameDocument?.removeEventListener('pointerdown', closeMenuFromOutside)
+      })
+    }
+
+    document.querySelectorAll('iframe').forEach(attachFrame)
+    const frameObserver = new MutationObserver((mutations) => {
+      mutations.forEach(mutation => mutation.addedNodes.forEach(node => {
+        if (node.nodeType !== Node.ELEMENT_NODE) return
+        if (node.matches?.('iframe')) attachFrame(node)
+        node.querySelectorAll?.('iframe').forEach(attachFrame)
+      }))
+    })
+    frameObserver.observe(document.body, { childList: true, subtree: true })
+
+    document.addEventListener('pointerdown', closeMenuFromOutside)
+    document.addEventListener('keydown', closeMenuWithEscape)
+
+    return () => {
+      frameObserver.disconnect()
+      frameCleanups.forEach(cleanup => cleanup())
+      document.removeEventListener('pointerdown', closeMenuFromOutside)
+      document.removeEventListener('keydown', closeMenuWithEscape)
+    }
   }, [])
 
   const selectLanguage = (nextLanguageCode) => {
@@ -30,29 +79,20 @@ export default function Header() {
 
   const selectedLanguage = languageOptions.find(option => option.code === language)
 
-  const flag = (option, sizeClassName = 'h-5 w-5') => (
-    <span
-      aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-brown-100 ${sizeClassName}`}
-    >
-      <span className="text-[18px] leading-none scale-[1.35]">{option.flag}</span>
-    </span>
-  )
-
-  const languageSelector = (buttonClassName, flagSizeClassName = 'h-5 w-5', chevronSize = 12) => (
-    <div className="relative">
+  const languageSelector = (buttonClassName, flagSizeClassName = 'h-5 w-5') => (
+    <div className="relative ml-auto">
       <button
         type="button"
         onClick={() => {
           setLanguageOpen(!languageOpen)
+          setMenuOpen(false)
         }}
         className={`flex items-center gap-2 bg-transparent hover:text-brown-600 transition-colors ${buttonClassName}`}
         aria-expanded={languageOpen}
         aria-label="Select language"
       >
-        {flag(selectedLanguage, flagSizeClassName)}
+        <CountryFlag code={selectedLanguage?.code} className={flagSizeClassName} />
         <span>{selectedLanguage?.label}</span>
-        <ChevronDown size={chevronSize} />
       </button>
       {languageOpen && (
         <div className="absolute right-0 top-full z-[80] mt-2 w-40 bg-cream border border-brown-200 shadow-lg">
@@ -65,7 +105,7 @@ export default function Header() {
                 language === option.code ? 'text-[#BABD8A]' : 'text-brown-900'
               }`}
             >
-              {flag(option)}
+              <CountryFlag code={option.code} />
               <span>{option.label}</span>
             </button>
           ))}
@@ -95,7 +135,7 @@ export default function Header() {
             <div className="flex items-center gap-6">
               <a href="/partnership" className="text-base tracking-wider hover:underline">{t('nav.partnership')}</a>
               <a href="/about" className="text-base tracking-wider hover:underline">{t('nav.aboutUs')}</a>
-              {languageSelector('py-1 text-sm tracking-wider')}
+              {languageSelector('min-w-[108px] justify-end py-1 text-sm tracking-wider')}
             </div>
           </div>
         </div>
@@ -105,7 +145,10 @@ export default function Header() {
           <div className="relative flex items-center justify-between px-6 py-5">
             <button 
               className="md:hidden"
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => {
+                setMenuOpen(!menuOpen)
+                setLanguageOpen(false)
+              }}
             >
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -115,11 +158,11 @@ export default function Header() {
             </a>
 
             {isHomePage ? (
-              languageSelector('py-1 text-[10px] tracking-wide', 'h-4 w-4', 10)
+              languageSelector('min-w-[72px] justify-end py-1 text-[10px] tracking-wide', 'h-4 w-4')
             ) : (
               <a
                 href="/about"
-                className="text-sm tracking-wider text-brown-900 underline underline-offset-1 decoration-1"
+                className="text-sm tracking-wider text-brown-900"
               >
                 {t('nav.about')}
               </a>
@@ -127,15 +170,22 @@ export default function Header() {
           </div>
 
           {/* Mobile Menu */}
-          {menuOpen && (
-            <nav className="bg-cream border-t border-brown-200 px-6 py-4 space-y-3">
-              <a href="/#featured-diamonds" className="block py-2 text-base tracking-wider">{t('nav.diamonds')}</a>
-              <a href="/custom" className="block py-2 text-base tracking-wider">{t('nav.jewelry')}</a>
-              <a href="/product" className="block py-2 text-base tracking-wider">{t('nav.jewelryCatalog')}</a>
-              <a href="/partnership" className="block py-2 text-base tracking-wider">{t('nav.partnership')}</a>
-              <a href="/about" className="block py-2 text-base tracking-wider">{t('nav.aboutUs')}</a>
+          <div
+            aria-hidden={!menuOpen}
+            className={`grid origin-top transition-[grid-template-rows,opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              menuOpen
+                ? 'grid-rows-[1fr] translate-y-0 opacity-100'
+                : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0'
+            }`}
+          >
+            <nav className="min-h-0 divide-y divide-brown-200/70 overflow-hidden border-t border-brown-200/80 bg-cream/[0.92] px-6 shadow-[0_14px_30px_rgba(58,43,31,0.08)] backdrop-blur-xl">
+              <a tabIndex={menuOpen ? 0 : -1} href="/#featured-diamonds" className="block py-4 text-base tracking-wider">{t('nav.diamonds')}</a>
+              <a tabIndex={menuOpen ? 0 : -1} href="/custom" className="block py-4 text-base tracking-wider">{t('nav.jewelry')}</a>
+              <a tabIndex={menuOpen ? 0 : -1} href="/product" className="block py-4 text-base tracking-wider">{t('nav.jewelryCatalog')}</a>
+              <a tabIndex={menuOpen ? 0 : -1} href="/partnership" className="block py-4 text-base tracking-wider">{t('nav.partnership')}</a>
+              <a tabIndex={menuOpen ? 0 : -1} href="/about" className="block py-4 text-base tracking-wider">{t('nav.aboutUs')}</a>
             </nav>
-          )}
+          </div>
         </div>
       </header>
     </>

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import RingsPage from './pages/RingsPage'
@@ -17,11 +18,38 @@ import WarrantyPage from './pages/WarrantyPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import ScrollToHash from './components/ScrollToHash'
 import AutoTranslate from './components/AutoTranslate'
+import WhatsAppButton from './components/WhatsAppButton'
+import MaintenancePage from './components/MaintenancePage'
+import TestSiteNotice from './components/TestSiteNotice'
+import { shouldShowMaintenance } from './utils/accessControl'
 
 function App() {
+  const [showMaintenance, setShowMaintenance] = useState(null)
+
+  useEffect(() => {
+    let isMounted = true
+
+    shouldShowMaintenance().then(result => {
+      if (isMounted) setShowMaintenance(result)
+    })
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  if (showMaintenance === null) {
+    return <div className="min-h-[100dvh] bg-[#fbfaf7]" aria-hidden="true" />
+  }
+
+  if (showMaintenance) {
+    return <MaintenancePage />
+  }
+
   return (
     <Router>
       <AutoTranslate />
+      <TestSiteNotice />
       <ScrollToHash />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -41,6 +69,7 @@ function App() {
         <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
         <Route path="/warranty" element={<WarrantyPage />} />
       </Routes>
+      <WhatsAppButton />
     </Router>
   )
 }

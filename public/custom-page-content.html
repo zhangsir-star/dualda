@@ -126,21 +126,30 @@ p{margin:0}
 }
 .cta-grid{display:block;text-align:center}
 .cta h2{font-size:clamp(30px,3.5vw,44px)}
-.email-link{display:inline-flex;align-items:center;gap:9px;margin-top:24px;color:var(--gold);font-size:17px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
-.email-link .mail-icon{font-size:16px;line-height:1}
+.whatsapp-note{margin-top:24px;color:var(--text);font-size:17px}
 @media(max-width:900px){
   .hero-grid,.intro-grid,.cta-grid{grid-template-columns:1fr}
   .hero-art{min-height:420px}
   .process-links{grid-template-columns:1fr 1fr}
   .process-links a{border-bottom:1px solid var(--line)}
+  .process-links a:nth-child(2n){border-right:0}
+  .process-links a:nth-last-child(-n+2){border-bottom:0}
   .step{grid-template-columns:1fr}
   .step:nth-child(even) .visual,.step:nth-child(even) .copy{order:initial}
   .visual{min-height:420px}
 }
 @media(max-width:560px){
-  .wrap{width:min(100% - 24px,1180px)}
-  .hero-grid{padding:58px 0}
+  .wrap{width:min(100% - 48px,1180px)}
+  .hero-grid{gap:48px;padding:72px 0 68px}
+  .eyebrow{margin-bottom:24px;font-size:11px;letter-spacing:.2em}
+  .hero h1{max-width:360px;font-size:clamp(36px,10vw,42px);line-height:1.12;letter-spacing:-.025em}
+  .hero-copy>p{max-width:350px;margin-top:28px;font-size:16px;line-height:1.8}
+  .hero-actions{margin-top:36px}
   .hero-art{min-height:330px}
+  .process-links a,
+  .process-links a:nth-child(2n),
+  .process-links a:nth-last-child(-n+2){border-right:0;border-bottom:1px solid var(--line)}
+  .process-links a:last-child{border-bottom:0}
   .ring{width:220px;height:220px;border-width:18px}
   .diamond{width:135px;height:135px}
   .note-card{width:220px}
@@ -156,13 +165,13 @@ p{margin:0}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="eyebrow">Bespoke Creations</div>
-      <h1>Your vision, crafted into something unmistakably yours</h1>
+      <h1>Your vision, brought to life</h1>
       <p>
         From the first conversation to the final setting, Alda brings your ideas to life through
         personal guidance, thoughtful design and in-house craftsmanship.
       </p>
       <div class="hero-actions">
-        <a class="btn" href="/product">View Jewelry Inspiration</a>
+        <a class="btn" href="/product" target="_top">View Jewelry Inspiration</a>
       </div>
     </div>
 
@@ -266,7 +275,7 @@ p{margin:0}
 <section class="cta" id="start">
   <div class="wrap cta-grid">
     <h2>Tell us what you are dreaming of</h2>
-    <a class="email-link" href="mailto:hello@aldajewelry.com"><span class="mail-icon" aria-hidden="true">&#9993;</span>hello@aldajewelry.com</a>
+    <p class="whatsapp-note">To learn more, contact us on WhatsApp.</p>
   </div>
 </section>
 

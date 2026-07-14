@@ -1,8 +1,6 @@
 import { t } from '../i18n'
 
 export default function HeroSection() {
-  const benefits = [t('hero.subtitle'), ...t('hero.description').split('\n')]
-
   return (
     <section className="relative overflow-hidden bg-cream">
       <img
@@ -10,21 +8,19 @@ export default function HeroSection() {
         alt={t('hero.imageAlt')}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="pointer-events-none absolute inset-0 bg-white/40" />
-      <div className="relative z-10 mx-auto max-w-5xl px-6 py-28 text-center md:px-12 md:py-40 lg:px-20 lg:py-44">
-        <div className="px-7 py-10 md:px-12 md:py-12">
-          <h1 className="heading-serif text-4xl font-semibold leading-tight text-brown-900 md:text-5xl lg:text-6xl">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.48)_0%,rgba(255,255,255,0.22)_46%,rgba(255,255,255,0.42)_100%)]" />
+      <div className="relative z-10 mx-auto max-w-5xl px-6 py-16 text-center md:px-12 md:py-40 lg:px-20 lg:py-44">
+        <div className="mx-auto flex max-w-3xl flex-col items-center px-5 py-6 text-center md:px-12 md:py-12">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-700 md:text-xs">
+            {t('hero.eyebrow')}
+          </p>
+          <h1 className="heading-serif mt-5 text-5xl font-semibold leading-[1.08] text-brown-900 md:mt-6 md:text-6xl lg:text-7xl">
             {t('hero.title')}
           </h1>
-          <div className="mt-9 grid gap-3 text-sm font-normal text-black md:grid-cols-3 md:text-base">
-            {benefits.map(benefit => (
-              <span key={benefit} className="flex items-center justify-center gap-2">
-                <span className="text-2xl leading-none text-gold-600">·</span>
-                <span>{benefit}</span>
-              </span>
-            ))}
-          </div>
-          <div className="mt-9 flex justify-center">
+          <p className="mt-6 text-center text-sm font-normal tracking-wide text-brown-900 md:mt-8 md:text-base">
+            {t('hero.subtitle')}
+          </p>
+          <div className="mt-8 flex justify-center md:mt-10">
             <a href="/partnership" className="btn-primary">{t('hero.cta')}</a>
           </div>
         </div>

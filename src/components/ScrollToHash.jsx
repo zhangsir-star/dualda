@@ -5,9 +5,28 @@ export default function ScrollToHash() {
   const location = useLocation()
 
   useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration
+    }
+  }, [])
+
+  useEffect(() => {
     if (!location.hash) {
-      window.scrollTo({ top: 0, left: 0 })
-      return
+      const scrollToTop = () => window.scrollTo({ top: 0, left: 0 })
+      scrollToTop()
+
+      const frame = window.requestAnimationFrame(scrollToTop)
+      const timer = window.setTimeout(scrollToTop, 120)
+      const lateTimer = window.setTimeout(scrollToTop, 500)
+
+      return () => {
+        window.cancelAnimationFrame(frame)
+        window.clearTimeout(timer)
+        window.clearTimeout(lateTimer)
+      }
     }
 
     const targetId = decodeURIComponent(location.hash.slice(1))
